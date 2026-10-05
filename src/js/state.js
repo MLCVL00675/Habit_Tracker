@@ -591,6 +591,34 @@ class AppState {
     this.notify();
   }
 
+  moveHabit(habitId, direction) {
+    const activeHabits = this.getActiveHabits(this.currentYear, this.currentMonth);
+    const activeIndex = activeHabits.findIndex(h => h.id === habitId);
+    if (activeIndex === -1) return false;
+
+    const targetActiveIndex = (direction === 'up' || direction === -1 || direction === 'left')
+      ? activeIndex - 1 
+      : activeIndex + 1;
+
+    if (targetActiveIndex < 0 || targetActiveIndex >= activeHabits.length) return false;
+
+    const targetHabitId = activeHabits[targetActiveIndex].id;
+    return this.reorderHabitsById(habitId, targetHabitId);
+  }
+
+  reorderHabitsById(sourceId, targetId) {
+    if (!sourceId || !targetId || sourceId === targetId) return false;
+    const sourceIdx = this.habits.findIndex(h => h.id === sourceId);
+    const targetIdx = this.habits.findIndex(h => h.id === targetId);
+    if (sourceIdx === -1 || targetIdx === -1) return false;
+
+    const [moved] = this.habits.splice(sourceIdx, 1);
+    this.habits.splice(targetIdx, 0, moved);
+    this.saveToStorage();
+    this.notify();
+    return true;
+  }
+
   // Check if habit is scheduled for a specific day
   isHabitScheduledForDay(habit, year, month, day) {
     if (!habit) return false;

@@ -32,7 +32,7 @@ export function renderMatrixTable() {
   // 1. DYNAMIC TABLE HEADER
   // --------------------------------------------------------------------------
   if (thead) {
-    const habitHeaderColumns = habits.map(h => {
+    const habitHeaderColumns = habits.map((h, idx) => {
       const { currentStreak, bestStreak } = calculateHabitStreaks(
         monthData, 
         h, 
@@ -49,6 +49,10 @@ export function renderMatrixTable() {
       return `
         <th class="col-habit" data-habit-id="${h.id}" title="${escapeHtml(h.name)} (${state.getHabitScheduleLabel(h)}) • +${checkXP} XP/check (${targetDays} target days/mo) • Streak: ${currentStreak}d | Best: ${bestStreak}d">
           <div class="th-habit-rotate">
+            <div class="th-habit-reorder-nav">
+              <button class="th-reorder-btn th-move-left" data-habit-id="${h.id}" title="Move Habit Left" ${idx === 0 ? 'disabled' : ''}>‹</button>
+              <button class="th-reorder-btn th-move-right" data-habit-id="${h.id}" title="Move Habit Right" ${idx === habits.length - 1 ? 'disabled' : ''}>›</button>
+            </div>
             <span class="habit-icon">${h.icon}</span>
             <span class="habit-col-name">${escapeHtml(h.name)}</span>
             <span class="habit-col-freq-tag">${freqLabel}</span>
@@ -363,7 +367,7 @@ export function renderMatrixTable() {
   `;
 
   // Attach matrix table interactive event listeners
-  attachGridListeners(tbody);
+  attachGridListeners(tbody, thead);
 }
 
 // Helpers for Frequency Badges
@@ -411,7 +415,30 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function attachGridListeners(tbody) {
+function attachGridListeners(tbody, thead) {
+  // Reorder habit columns from table header
+  if (thead) {
+    thead.querySelectorAll('.th-move-left').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const habitId = btn.getAttribute('data-habit-id');
+        if (habitId) {
+          state.moveHabit(habitId, 'left');
+        }
+      });
+    });
+
+    thead.querySelectorAll('.th-move-right').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const habitId = btn.getAttribute('data-habit-id');
+        if (habitId) {
+          state.moveHabit(habitId, 'right');
+        }
+      });
+    });
+  }
+
   // Habit toggle click
   tbody.querySelectorAll('.habit-toggle-cell').forEach(cell => {
     cell.addEventListener('click', () => {

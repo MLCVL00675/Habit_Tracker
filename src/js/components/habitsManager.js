@@ -301,13 +301,13 @@ export function renderHabitsManagerView() {
                 const isTargetReached = completedCount >= targetDays && targetDays > 0;
 
                 return `
-                  <div class="habit-manage-card ${isRetired ? 'card-retired' : ''}" data-habit-id="${habit.id}">
+                  <div class="habit-manage-card ${isRetired ? 'card-retired' : ''}" data-habit-id="${habit.id}" ${!isRetired ? 'draggable="true"' : ''}>
                     <div class="habit-card-left">
                       <!-- Reorder Buttons (only for active list) -->
                       ${!isRetired ? `
                         <div class="habit-reorder-group">
-                          <button class="reorder-btn move-up-btn" data-index="${index}" title="Move Up" ${index === 0 ? 'disabled' : ''}>▲</button>
-                          <button class="reorder-btn move-down-btn" data-index="${index}" title="Move Down" ${index === activeHabits.length - 1 ? 'disabled' : ''}>▼</button>
+                          <button class="reorder-btn move-up-btn" data-habit-id="${habit.id}" title="Move Up" ${index === 0 ? 'disabled' : ''}>▲</button>
+                          <button class="reorder-btn move-down-btn" data-habit-id="${habit.id}" title="Move Down" ${index === activeHabits.length - 1 ? 'disabled' : ''}>▼</button>
                         </div>
                       ` : ''}
 
@@ -563,21 +563,69 @@ function attachHabitsManagerEvents(container) {
 
   // Reorder Habit Buttons
   container.querySelectorAll('.move-up-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-index'), 10);
-      if (idx > 0) {
-        state.reorderHabit(idx, idx - 1);
-        renderHabitsManagerView();
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const habitId = btn.getAttribute('data-habit-id');
+      if (habitId) {
+        state.moveHabit(habitId, 'up');
       }
     });
   });
 
   container.querySelectorAll('.move-down-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-index'), 10);
-      if (idx < state.getActiveHabits().length - 1) {
-        state.reorderHabit(idx, idx + 1);
-        renderHabitsManagerView();
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const habitId = btn.getAttribute('data-habit-id');
+      if (habitId) {
+        state.moveHabit(habitId, 'down');
+      }
+    });
+  });
+
+  // Drag and Drop Habit Cards Reordering
+  let draggedCardHabitId = null;
+  const cards = container.querySelectorAll('.habit-manage-card[draggable="true"]');
+  cards.forEach(card => {
+    card.addEventListener('dragstart', (e) => {
+      draggedCardHabitId = card.getAttribute('data-habit-id');
+      card.classList.add('is-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', draggedCardHabitId);
+    });
+
+    card.addEventListener('dragend', () => {
+      card.classList.remove('is-dragging');
+      cards.forEach(c => c.classList.remove('drag-over-top', 'drag-over-bottom'));
+      draggedCardHabitId = null;
+    });
+
+    card.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      const targetId = card.getAttribute('data-habit-id');
+      if (!targetId || targetId === draggedCardHabitId) return;
+
+      const rect = card.getBoundingClientRect();
+      const midY = rect.top + rect.height / 2;
+      if (e.clientY < midY) {
+        card.classList.add('drag-over-top');
+        card.classList.remove('drag-over-bottom');
+      } else {
+        card.classList.add('drag-over-bottom');
+        card.classList.remove('drag-over-top');
+      }
+    });
+
+    card.addEventListener('dragleave', () => {
+      card.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+
+    card.addEventListener('drop', (e) => {
+      e.preventDefault();
+      card.classList.remove('drag-over-top', 'drag-over-bottom');
+      const targetId = card.getAttribute('data-habit-id');
+      if (draggedCardHabitId && targetId && draggedCardHabitId !== targetId) {
+        state.reorderHabitsById(draggedCardHabitId, targetId);
       }
     });
   });

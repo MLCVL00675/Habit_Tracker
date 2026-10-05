@@ -3626,16 +3626,86 @@ tbody tr:hover .sticky-col-2 {
   border-radius: var(--radius-xs);
   color: var(--text-muted);
   cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
 .reorder-btn:hover:not(:disabled) {
   color: var(--accent-cyan);
   border-color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.1);
+  background: rgba(6, 182, 212, 0.15);
 }
 
 .reorder-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Drag & Drop Reordering for Habit Cards */
+.habit-manage-card[draggable="true"] {
+  cursor: grab;
+}
+
+.habit-manage-card.is-dragging {
+  opacity: 0.35;
+  border: 1px dashed var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.05);
+  cursor: grabbing;
+}
+
+.habit-manage-card.drag-over-top {
+  border-top: 2px solid var(--accent-cyan);
+  box-shadow: 0 -4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.habit-manage-card.drag-over-bottom {
+  border-bottom: 2px solid var(--accent-cyan);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+/* Table Header Column Reorder Navigation */
+.th-habit-rotate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.th-habit-reorder-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0.35;
+  transition: opacity var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.col-habit:hover .th-habit-reorder-nav {
+  opacity: 1;
+}
+
+.th-reorder-btn {
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.th-reorder-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+.th-reorder-btn:disabled {
+  opacity: 0.2;
   cursor: not-allowed;
 }
 
