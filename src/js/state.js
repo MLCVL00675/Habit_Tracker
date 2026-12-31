@@ -227,6 +227,7 @@ class AppState {
     this.currentMonth = 9; // Default to September 2026
     this.habits = DEFAULT_HABITS.map(h => ({ ...h }));
     this.allMonthsData = {}; // key: "YYYY-MM"
+    this.allYearsData = {}; // key: "YYYY"
     this.theme = 'dark';
     this.soundEnabled = true;
     this.filterMode = 'all';
@@ -857,6 +858,67 @@ class AppState {
     this.saveToStorage();
   }
 
+  getYearData(year = this.currentYear) {
+    const key = String(year);
+    if (!this.allYearsData) this.allYearsData = {};
+    if (!this.allYearsData[key]) {
+      this.allYearsData[key] = {
+        year: Number(year),
+        yearlyTheme: 'Build Long-Term Mastery & Unbreakable Consistency',
+        yearlyGoals: [
+          { id: 'ygoal-1', text: 'Ship 3 flagship technical projects from scratch to production', category: 'tech', priority: 'high', completed: false },
+          { id: 'ygoal-2', text: 'Read 24 high-impact books across engineering, philosophy & health', category: 'learning', priority: 'med', completed: false },
+          { id: 'ygoal-3', text: 'Achieve peak physical conditioning & 300+ active workout days', category: 'physical', priority: 'high', completed: false }
+        ]
+      };
+      this.saveToStorage();
+    }
+    return this.allYearsData[key];
+  }
+
+  updateYearlyTheme(theme, year = this.currentYear) {
+    const yearData = this.getYearData(year);
+    yearData.yearlyTheme = theme;
+    this.saveToStorage();
+  }
+
+  addYearlyGoal(text, category = 'tech', priority = 'med', year = this.currentYear) {
+    if (!text || !text.trim()) return;
+    const yearData = this.getYearData(year);
+    if (!yearData.yearlyGoals) yearData.yearlyGoals = [];
+    yearData.yearlyGoals.push({
+      id: 'ygoal-' + Date.now(),
+      text: text.trim(),
+      category,
+      priority,
+      completed: false
+    });
+    this.saveToStorage();
+    this.notify();
+  }
+
+  toggleYearlyGoal(goalId, year = this.currentYear) {
+    const yearData = this.getYearData(year);
+    if (!yearData.yearlyGoals) return;
+    const item = yearData.yearlyGoals.find(g => g.id === goalId);
+    if (item) {
+      item.completed = !item.completed;
+      if (item.completed) {
+        sound.playCheck();
+      }
+      this.saveToStorage();
+      this.notify();
+    }
+  }
+
+  deleteYearlyGoal(goalId, year = this.currentYear) {
+    const yearData = this.getYearData(year);
+    if (!yearData.yearlyGoals) return;
+    yearData.yearlyGoals = yearData.yearlyGoals.filter(g => g.id !== goalId);
+    this.saveToStorage();
+    this.notify();
+  }
+
   addTodo(text, priority = 'med') {
     if (!text.trim()) return;
     const monthData = this.getCurrentMonthData();
@@ -1185,6 +1247,7 @@ class AppState {
         streakSortMode: this.streakSortMode,
         habits: this.habits,
         allMonthsData: this.allMonthsData,
+        allYearsData: this.allYearsData,
         timestamp: Date.now()
       };
       localStorage.setItem(storageKey, JSON.stringify(payload));
@@ -1236,6 +1299,9 @@ class AppState {
         }
         if (parsed.allMonthsData && typeof parsed.allMonthsData === 'object') {
           this.allMonthsData = parsed.allMonthsData;
+        }
+        if (parsed.allYearsData && typeof parsed.allYearsData === 'object') {
+          this.allYearsData = parsed.allYearsData;
         }
         if (parsed.currentYear) this.currentYear = parseInt(parsed.currentYear, 10);
         if (parsed.currentMonth) this.currentMonth = parseInt(parsed.currentMonth, 10);

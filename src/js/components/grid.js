@@ -183,13 +183,13 @@ export function renderMatrixTable() {
       }
     }
 
-    // Progress bar color gradient
+    // Monochrome progress bar gradient
     let progressBg = 'var(--status-missed-border)';
-    if (completionRate === 100) progressBg = 'linear-gradient(90deg, var(--accent-gold), #ec4899)';
-    else if (completionRate > 75) progressBg = 'var(--accent-gold)';
-    else if (completionRate > 50) progressBg = 'var(--accent-emerald)';
-    else if (completionRate > 25) progressBg = 'var(--accent-cyan)';
-    else if (completionRate > 0) progressBg = 'var(--accent-purple)';
+    if (completionRate === 100) progressBg = 'linear-gradient(90deg, #9B9B9B, #FFFFFF)';
+    else if (completionRate > 75) progressBg = '#D4D4D4';
+    else if (completionRate > 50) progressBg = '#A3A3A3';
+    else if (completionRate > 25) progressBg = '#737373';
+    else if (completionRate > 0) progressBg = '#525252';
 
     const rowClasses = [
       isWeekend ? 'row-weekend' : '',

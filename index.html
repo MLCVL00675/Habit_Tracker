@@ -131,12 +131,27 @@
         <span class="tab-label">Streaks & Chains</span>
         <span class="tab-indicator"></span>
       </button>
-      <button class="tab-btn" data-tab="goals-tab">
-        <span class="tab-icon">🎯</span>
-        <span class="tab-label">Monthly Goals</span>
-        <span class="badge-counter" id="goals-tab-badge">0/5</span>
-        <span class="tab-indicator"></span>
-      </button>
+      <div class="tab-dropdown-wrap" id="goals-tab-dropdown-wrap">
+        <button class="tab-btn" data-tab="goals-tab" id="goals-main-tab-btn">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">Goals</span>
+          <span class="badge-counter" id="goals-tab-badge">0/5</span>
+          <span class="tab-chevron">▾</span>
+          <span class="tab-indicator"></span>
+        </button>
+        <div class="tab-submenu-dropdown" role="menu" aria-label="Goals Submenu">
+          <button type="button" class="tab-submenu-item active" data-goals-subtab="monthly" role="menuitem">
+            <span>🎯</span>
+            <span>Monthly Goals</span>
+            <span class="submenu-badge" id="submenu-monthly-badge">0/5</span>
+          </button>
+          <button type="button" class="tab-submenu-item" data-goals-subtab="yearly" role="menuitem">
+            <span>🏔️</span>
+            <span>Yearly Goals</span>
+            <span class="submenu-badge" id="submenu-yearly-badge">0/3</span>
+          </button>
+        </div>
+      </div>
       <button class="tab-btn" data-tab="calendar-tab">
         <span class="tab-icon">📅</span>
         <span class="tab-label">Calendar & Heatmap</span>
@@ -302,81 +317,213 @@
       </section>
 
       <!-- ============================================== -->
-      <!-- TAB 2: MONTHLY GOALS, FOCUS & STRATEGY         -->
+      <!-- TAB 2: GOALS (MONTHLY & YEARLY SUB-MENUS)      -->
       <!-- ============================================== -->
       <section id="goals-tab" class="tab-pane">
         <div class="goals-page-layout">
-          <!-- Monthly Focus & Theme Hero Banner -->
-          <div class="goals-hero-banner">
-            <div class="goals-hero-left">
-              <div class="goals-hero-icon">🪐</div>
-              <div class="goals-hero-text">
-                <span class="goals-hero-label">MONTHLY THEME & GRAVITY GAINED</span>
-                <input type="text" id="goals-tab-theme-input" class="goals-theme-input" placeholder="Theme: e.g. Unshakable Focus & Physical Mastery" />
-                <p class="goals-motto-quote" id="goals-tab-motto">“Discipline is choosing between what you want now and what you want most.”</p>
-              </div>
+          <!-- Sub-Menu Navigation & Period Selectors -->
+          <div class="goals-period-toolbar">
+            <div class="goals-scope-pills" role="tablist" aria-label="Goals Sub Menu">
+              <button type="button" class="goals-scope-btn active" data-goals-subtab="monthly" role="tab" aria-selected="true">
+                🎯 Monthly Goals <span class="subtab-count" id="subtab-monthly-count">0/5</span>
+              </button>
+              <button type="button" class="goals-scope-btn" data-goals-subtab="yearly" role="tab" aria-selected="false">
+                🏔️ Yearly Goals <span class="subtab-count" id="subtab-yearly-count">0/3</span>
+              </button>
             </div>
-            <div class="goals-progress-card">
-              <div class="goals-progress-header">
-                <span class="goals-progress-title">Objectives Progress</span>
-                <span class="goals-progress-pct" id="goals-progress-pct-val">0%</span>
+
+            <div class="goals-period-selectors">
+              <div class="goals-select-group" id="goals-month-select-group">
+                <label for="goals-month-select" class="goals-select-label">Month</label>
+                <select id="goals-month-select" class="goal-select" aria-label="Select Month for Monthly Goals">
+                  <option value="1">January</option>
+                  <option value="2">February</option>
+                  <option value="3">March</option>
+                  <option value="4">April</option>
+                  <option value="5">May</option>
+                  <option value="6">June</option>
+                  <option value="7">July</option>
+                  <option value="8">August</option>
+                  <option value="9">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
               </div>
-              <div class="goals-progress-bar-track">
-                <div class="goals-progress-bar-fill" id="goals-progress-bar-fill" style="width: 0%"></div>
+              <div class="goals-select-group">
+                <label for="goals-year-select" class="goals-select-label">Year</label>
+                <select id="goals-year-select" class="goal-select" aria-label="Select Year for Goals">
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
               </div>
-              <span class="goals-progress-subtext" id="goals-progress-count-text">0 of 0 Completed</span>
             </div>
           </div>
 
-          <!-- Goals Main Grid Layout -->
-          <div class="goals-content-grid">
-            <!-- Left Column: Categorized Objectives Board -->
-            <div class="goals-main-board">
-              <!-- Add Goal Form -->
-              <div class="goal-creator-card">
-                <div class="card-title-group">
-                  <span class="card-icon">🎯</span>
-                  <h3 class="card-title">Add Monthly Objective / Milestone</h3>
+          <!-- ========================================== -->
+          <!-- MONTHLY GOALS SECTION                      -->
+          <!-- ========================================== -->
+          <div id="monthly-goals-section" class="goals-section-block">
+            <!-- Monthly Focus & Theme Hero Banner -->
+            <div class="goals-hero-banner">
+              <div class="goals-hero-left">
+                <div class="goals-hero-icon">🪐</div>
+                <div class="goals-hero-text">
+                  <span class="goals-hero-label" id="goals-monthly-banner-label">MONTHLY THEME & GRAVITY GAINED</span>
+                  <input type="text" id="goals-tab-theme-input" class="goals-theme-input" placeholder="Theme: e.g. Unshakable Focus & Physical Mastery" />
+                  <p class="goals-motto-quote" id="goals-tab-motto">“Discipline is choosing between what you want now and what you want most.”</p>
                 </div>
-                <form id="goals-tab-add-form" class="goal-add-form">
-                  <input type="text" id="goals-tab-input-text" class="goal-text-field" placeholder="Define a clear, measurable monthly objective..." required />
-                  <div class="goal-form-controls">
-                    <select id="goals-tab-category-select" class="goal-select" title="Category">
-                      <option value="tech">💻 Technical & Projects</option>
-                      <option value="discipline">⚡ Discipline</option>
-                      <option value="physical">🏋️ Physical</option>
-                      <option value="learning">📖 Learning</option>
-                      <option value="spiritual">🧘 Spiritual</option>
-                    </select>
-                    <select id="goals-tab-priority-select" class="goal-select" title="Priority">
-                      <option value="high">🔴 High Priority</option>
-                      <option value="med" selected>🟡 Medium Priority</option>
-                      <option value="low">🔵 Low Priority</option>
-                    </select>
-                    <button type="submit" class="btn-primary" style="padding: 7px 16px;">
-                      <span>+</span> Add Goal
-                    </button>
-                  </div>
-                </form>
               </div>
+              <div class="goals-progress-card">
+                <div class="goals-progress-header">
+                  <span class="goals-progress-title">Monthly Progress</span>
+                  <span class="goals-progress-pct" id="goals-progress-pct-val">0%</span>
+                </div>
+                <div class="goals-progress-bar-track">
+                  <div class="goals-progress-bar-fill" id="goals-progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <span class="goals-progress-subtext" id="goals-progress-count-text">0 of 0 Completed</span>
+              </div>
+            </div>
 
-              <!-- Objectives List Container -->
-              <div class="goals-list-card">
-                <div class="goals-list-header">
+            <!-- Goals Main Grid Layout -->
+            <div class="goals-content-grid">
+              <!-- Categorized Objectives Board -->
+              <div class="goals-main-board">
+                <!-- Add Goal Form -->
+                <div class="goal-creator-card">
                   <div class="card-title-group">
-                    <span class="card-icon">📋</span>
-                    <h3 class="card-title">Monthly Objectives & Action Items</h3>
+                    <span class="card-icon">🎯</span>
+                    <h3 class="card-title">Add Monthly Objective / Milestone</h3>
                   </div>
-                  <div class="goals-filter-chips">
-                    <button class="goal-filter-btn active" data-goal-filter="all">All</button>
-                    <button class="goal-filter-btn" data-goal-filter="pending">Pending</button>
-                    <button class="goal-filter-btn" data-goal-filter="completed">Completed</button>
+                  <form id="goals-tab-add-form" class="goal-add-form">
+                    <input type="text" id="goals-tab-input-text" class="goal-text-field" placeholder="Define a clear, measurable monthly objective..." required />
+                    <div class="goal-form-controls">
+                      <select id="goals-tab-category-select" class="goal-select" title="Category">
+                        <option value="tech">💻 Technical & Projects</option>
+                        <option value="discipline">⚡ Discipline</option>
+                        <option value="physical">🏋️ Physical</option>
+                        <option value="learning">📖 Learning</option>
+                        <option value="spiritual">🧘 Spiritual</option>
+                      </select>
+                      <select id="goals-tab-priority-select" class="goal-select" title="Priority">
+                        <option value="high">🔴 High Priority</option>
+                        <option value="med" selected>🟡 Medium Priority</option>
+                        <option value="low">🔵 Low Priority</option>
+                      </select>
+                      <select id="goals-tab-parent-yearly-select" class="goal-select goal-parent-select" title="Link under a Yearly Goal (Optional)">
+                        <option value="">🏔️ Yearly Goal: None (Optional)</option>
+                      </select>
+                      <button type="submit" class="btn-primary" style="padding: 7px 16px;">
+                        <span>+</span> Add Goal
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Objectives List Container -->
+                <div class="goals-list-card">
+                  <div class="goals-list-header">
+                    <div class="card-title-group">
+                      <span class="card-icon">📋</span>
+                      <h3 class="card-title">Monthly Objectives & Action Items</h3>
+                    </div>
+                    <div class="goals-filter-chips">
+                      <button class="goal-filter-btn active" data-goal-filter="all">All</button>
+                      <button class="goal-filter-btn" data-goal-filter="pending">Pending</button>
+                      <button class="goal-filter-btn" data-goal-filter="completed">Completed</button>
+                    </div>
+                  </div>
+                  <div class="goals-items-wrapper">
+                    <ul id="goals-tab-items-list" class="goals-items-list">
+                      <!-- Dynamically rendered by goals.js -->
+                    </ul>
                   </div>
                 </div>
-                <div class="goals-items-wrapper">
-                  <ul id="goals-tab-items-list" class="goals-items-list">
-                    <!-- Dynamically rendered by goals.js -->
-                  </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- YEARLY GOALS SECTION                       -->
+          <!-- ========================================== -->
+          <div id="yearly-goals-section" class="goals-section-block yearly-goals-section">
+            <!-- Yearly Vision & North Star Banner -->
+            <div class="goals-hero-banner yearly-hero-banner">
+              <div class="goals-hero-left">
+                <div class="goals-hero-icon yearly-hero-icon">🏔️</div>
+                <div class="goals-hero-text">
+                  <span class="goals-hero-label yearly-hero-label" id="goals-yearly-banner-label">2026 YEARLY VISION & NORTH STAR</span>
+                  <input type="text" id="yearly-goals-theme-input" class="goals-theme-input" placeholder="Yearly Vision: e.g. Build Long-Term Mastery & Consistency" />
+                  <p class="goals-motto-quote">“We overestimate what we can do in a day, and underestimate what we can build in a year.”</p>
+                </div>
+              </div>
+              <div class="goals-progress-card">
+                <div class="goals-progress-header">
+                  <span class="goals-progress-title">Yearly Progress</span>
+                  <span class="goals-progress-pct" id="yearly-progress-pct-val">0%</span>
+                </div>
+                <div class="goals-progress-bar-track">
+                  <div class="goals-progress-bar-fill yearly-progress-fill" id="yearly-progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <span class="goals-progress-subtext" id="yearly-progress-count-text">0 of 0 Completed</span>
+              </div>
+            </div>
+
+            <!-- Yearly Goals Board -->
+            <div class="goals-content-grid">
+              <div class="goals-main-board">
+                <!-- Add Yearly Goal Form -->
+                <div class="goal-creator-card">
+                  <div class="card-title-group">
+                    <span class="card-icon">🧭</span>
+                    <h3 class="card-title">Add Yearly Objective / Milestone</h3>
+                  </div>
+                  <form id="yearly-goals-add-form" class="goal-add-form">
+                    <input type="text" id="yearly-goals-input-text" class="goal-text-field" placeholder="Define a high-leverage annual milestone..." required />
+                    <div class="goal-form-controls">
+                      <select id="yearly-goals-category-select" class="goal-select" title="Category">
+                        <option value="tech">💻 Technical & Projects</option>
+                        <option value="discipline">⚡ Discipline</option>
+                        <option value="physical">🏋️ Physical</option>
+                        <option value="learning">📖 Learning</option>
+                        <option value="spiritual">🧘 Spiritual</option>
+                      </select>
+                      <select id="yearly-goals-priority-select" class="goal-select" title="Priority">
+                        <option value="high">🔴 High Priority</option>
+                        <option value="med" selected>🟡 Medium Priority</option>
+                        <option value="low">🔵 Low Priority</option>
+                      </select>
+                      <button type="submit" class="btn-primary" style="padding: 7px 16px;">
+                        <span>+</span> Add Yearly Goal
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Yearly Objectives List Container -->
+                <div class="goals-list-card">
+                  <div class="goals-list-header">
+                    <div class="card-title-group">
+                      <span class="card-icon">🗺️</span>
+                      <h3 class="card-title">Yearly Objectives & Milestones</h3>
+                    </div>
+                    <div class="goals-filter-chips">
+                      <button class="yearly-goal-filter-btn active" data-yearly-goal-filter="all">All</button>
+                      <button class="yearly-goal-filter-btn" data-yearly-goal-filter="pending">Pending</button>
+                      <button class="yearly-goal-filter-btn" data-yearly-goal-filter="completed">Completed</button>
+                    </div>
+                  </div>
+                  <div class="goals-items-wrapper">
+                    <ul id="yearly-goals-items-list" class="goals-items-list">
+                      <!-- Dynamically rendered by goals.js -->
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>

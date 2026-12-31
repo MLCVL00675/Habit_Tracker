@@ -7242,3 +7242,313 @@ tbody tr:hover .sticky-col-2 {
 
 
 
+
+
+/* ==========================================================================
+   GOALS TAB: MONTH/YEAR SELECTOR & YEARLY GOALS SECTION
+   ========================================================================== */
+.goals-period-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.goals-period-selectors {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.goals-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.goals-select-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.goals-scope-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-elevated);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.goals-scope-btn {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all var(--transition-fast);
+}
+
+.goals-scope-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.goals-scope-btn.active {
+  color: var(--text-inverse);
+  background: var(--accent-cyan);
+  box-shadow: var(--shadow-sm);
+}
+
+.goals-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.yearly-goals-section {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-medium);
+}
+
+.yearly-hero-banner {
+  border-color: rgba(6, 182, 212, 0.35);
+  box-shadow: 0 0 28px rgba(6, 182, 212, 0.14);
+}
+
+.yearly-hero-icon {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+}
+
+.yearly-hero-label {
+  color: var(--accent-cyan);
+}
+
+.yearly-progress-fill {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.yearly-goal-filter-btn {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+}
+
+.yearly-goal-filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.yearly-goal-filter-btn.active {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+}
+
+
+/* ==========================================================================
+   GOALS SUB-MENU DROPDOWN & LINKED SUB-GOALS
+   ========================================================================== */
+.main-tabs-nav {
+  overflow: visible;
+}
+
+.tab-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tab-chevron {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-left: 2px;
+  transition: transform var(--transition-fast);
+}
+
+.tab-dropdown-wrap:hover .tab-chevron,
+.tab-dropdown-wrap:focus-within .tab-chevron {
+  transform: rotate(180deg);
+}
+
+.tab-submenu-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: all var(--transition-fast);
+  z-index: 60;
+}
+
+.tab-dropdown-wrap:hover .tab-submenu-dropdown,
+.tab-dropdown-wrap:focus-within .tab-submenu-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tab-submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.tab-submenu-item:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.tab-submenu-item.active {
+  background: var(--bg-surface-elevated);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.submenu-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.subtab-count {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.goals-scope-btn.active .subtab-count {
+  background: rgba(0, 0, 0, 0.22);
+  color: inherit;
+}
+
+.goal-parent-select {
+  max-width: 240px;
+}
+
+.goal-parent-link-tag,
+.goal-subgoals-count-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  color: var(--accent-cyan);
+}
+
+.yearly-goal-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.yearly-goal-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.yearly-subgoals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 28px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border-medium);
+}
+
+.yearly-subgoal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  transition: background var(--transition-fast);
+}
+
+.yearly-subgoal-row:hover {
+  background: var(--bg-surface-elevated);
+}
+
+.yearly-subgoal-row.completed .yearly-subgoal-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.yearly-subgoal-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.yearly-subgoal-month-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+}
+
+.yearly-subgoal-text {
+  color: var(--text-secondary);
+  flex: 1;
+}
